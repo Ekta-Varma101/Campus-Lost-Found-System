@@ -1,0 +1,400 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">♡</div>
+            <div>
+                <h2>Campus</h2>
+                <h2>Lost & Found</h2>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="{% url 'dashboard' %}" class="nav active">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="{% url 'alllost_items' %}" class="nav">
+                <span>⌕</span> Lost Items
+            </a>
+            <a href="{% url 'allfound_items' %}" class="nav">
+                <span>⬡</span> Found Items
+            </a>
+            <a href="{% url 'myreport' %}" class="nav">
+                <span>▤</span> My Reports
+            </a>
+            <a href="{% url 'logout' %}" class="nav">
+                <span>⇥</span> Logout
+            </a>
+        </nav>
+
+        <!-- Gujarat University building sketch -->
+        <div class="university-sketch">
+    <svg class="gu-sketch" viewBox="0 0 240 300"
+         xmlns="http://www.w3.org/2000/svg"
+         fill="none" stroke="currentColor"
+         stroke-width="1.4" stroke-linejoin="round">
+
+        <!-- Spire -->
+        <path d="M120 10 V28 M117 28 L120 18 L123 28"/>
+        <path d="M114 29 Q120 23 126 29 L123 35 H117 Z"/>
+
+        <!-- Dome -->
+        <path d="M86 67 Q88 42 120 35 Q152 42 154 67"/>
+        <path d="M82 69 Q120 57 158 69"/>
+        <path d="M91 61 Q120 52 149 61"/>
+
+        <!-- Dome base -->
+        <path d="M76 72 H164 L174 83 H66 Z"/>
+
+        <!-- Clock tower -->
+        <path d="M72 83 H168 V172 H72 Z"/>
+        <path d="M67 83 H173"/>
+        <path d="M80 91 V105 M95 91 V105 M110 91 V105
+                 M130 91 V105 M145 91 V105 M160 91 V105"/>
+
+        <!-- Clock -->
+        <circle cx="120" cy="125" r="17"/>
+        <circle cx="120" cy="125" r="13"/>
+        <path d="M120 114 V125 L129 130"/>
+
+        <!-- Tower windows -->
+        <path d="M91 151 V164 M149 151 V164"/>
+        <path d="M88 151 H94 M146 151 H152"/>
+
+        <!-- Main building roof -->
+        <path d="M30 173 H210 V187 H30 Z"/>
+        <path d="M25 187 H215"/>
+
+        <!-- Upper arches -->
+        <path d="M45 228 V205 Q60 184 75 205 V228"/>
+        <path d="M95 228 V205 Q120 180 145 205 V228"/>
+        <path d="M165 228 V205 Q180 184 195 205 V228"/>
+
+        <!-- Pillars and floor -->
+        <path d="M30 228 H210 V244 H30 Z"/>
+        <path d="M45 244 V277 M75 244 V277
+                 M100 244 V277 M140 244 V277
+                 M165 244 V277 M195 244 V277"/>
+
+        <!-- Entrance and windows -->
+        <path d="M105 277 V249 Q120 234 135 249 V277"/>
+        <path d="M111 277 V253 H129 V277"/>
+        <path d="M30 282 H210"/>
+        <path d="M20 288 H220"/>
+
+        <!-- Trees -->
+        <path d="M17 282 V213 M17 233 L5 220 M17 246 L29 231"/>
+        <path d="M223 282 V213 M223 233 L211 220 M223 246 L235 231"/>
+        <path d="M7 219 Q-1 205 10 200 Q20 194 25 209 Q33 219 17 225 Z"/>
+        <path d="M215 209 Q220 194 231 202 Q242 209 233 222 L223 225 Z"/>
+
+        <!-- Ground -->
+        <path d="M5 291 H235"/>
+    </svg>
+
+    <p>Gujarat<br>University</p>
+</div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+    <form class="search-box" method="post" action="{% url 'search_items' %}">
+        {% csrf_token %}
+        <span>⌕</span>
+
+        <input type="search" name="s"
+               placeholder="Search items by name and category [Case Sensitive] ...">
+
+        <button type="submit"
+                name="c"
+                class="search-lost-btn">
+            Search Lost
+        </button>
+
+        <button type="submit"
+                name="c"
+                class="search-found-btn" value="Search Found">
+            Search Found
+        </button>
+
+    </form>
+
+    <div class="user-info">
+        <span class="bell">♧<sup>3</sup></span>
+
+        <div class="avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <div class="user-name">
+            <strong>Hello, {{ request.user }}</strong>
+            <small>Student</small>
+        </div>
+
+        <span>⌄</span>
+    </div>
+
+</header>
+
+        <div class="dashboard-grid">
+
+            <!-- CENTER CONTENT -->
+            <div class="center-content">
+
+                <!-- WELCOME BANNER: CPC COLLEGE PHOTO -->
+                
+
+<div class="welcome-banner">
+
+    <!-- Left side: Welcome text -->
+    <div class="welcome-text">
+        <h4>WELCOME BACK,</h4>
+        <h1>{{ request.user.username }}!</h1>
+
+        <p>
+            Together we make our campus a safer
+            and more connected place.
+        </p>
+
+        <div class="campus-tag">
+            ♥ Your campus &nbsp; • &nbsp;
+            Your community &nbsp; • &nbsp;
+            Our responsibility
+        </div>
+    </div>
+
+    <!-- Right side: CPC building image -->
+    <div class="cpc-image"
+         style="background-image: url('{% static 'images/cpc.jpeg' %}');">
+    </div>
+
+</div>
+
+                <!-- STATISTICS -->
+                <section class="stats">
+                    <a href="{% url 'alllost_items' %}"
+                       class="stat-card pink">
+                        <div class="stat-icon">⌕</div>
+                        <div>
+                            <h2>{{ total_lost }}</h2>
+                            <p>Lost Items</p>
+                            <small>View All →</small>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'allfound_items' %}"
+                       class="stat-card green">
+                        <div class="stat-icon">⬡</div>
+                        <div>
+                            <h2>{{ total_found }}</h2>
+                            <p>Found Items</p>
+                            <small>View All →</small>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'myreport' %}"
+                       class="stat-card blue">
+                        <div class="stat-icon">▤</div>
+                        <div>
+                            <h2>{{ my_report }}</h2>
+                            <p>My Reports</p>
+                            <small>View All →</small>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'myreport' %}"
+                       class="stat-card orange">
+                        <div class="stat-icon">♟</div>
+                        <div>
+                            <h2>{{ total_resolved }}</h2>
+                            <p>Total Resolved</p>
+                            <small>View All →</small>
+                        </div>
+                    </a>
+                </section>
+
+                <!-- QUICK ACTIONS -->
+                <section class="panel quick-panel">
+                    <div class="section-heading">
+                        <h2>✧ &nbsp; Quick Actions</h2>
+                        <p>Report or search for lost and found items.</p>
+                    </div>
+
+                    <div class="quick-actions">
+                        <a href="{% url 'alllost_items' %}"
+                           class="action pink">
+                            <div class="action-icon">⌕</div>
+                            <h3>Search Lost Items</h3>
+                            <p>Find what you've lost</p>
+                            <span class="round-arrow">→</span>
+                        </a>
+
+                        <a href="{% url 'allfound_items' %}"
+                           class="action green">
+                            <div class="action-icon">⬡</div>
+                            <h3>Search Found Items</h3>
+                            <p>Claim your item</p>
+                            <span class="round-arrow">→</span>
+                        </a>
+
+                        <a href="{% url 'addlost_items' %}"
+                           class="action blue">
+                            <div class="action-icon">＋</div>
+                            <h3>Report Lost Item</h3>
+                            <p>Tell us what you lost</p>
+                            <span class="round-arrow">→</span>
+                        </a>
+
+                        <a href="{% url 'addfound_items' %}"
+                           class="action orange">
+                            <div class="action-icon">♡</div>
+                            <h3>Report Found Item</h3>
+                            <p>Help someone out</p>
+                            <span class="round-arrow">→</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- RECENT REPORTS -->
+                <section class="panel recent-panel">
+                    <div class="recent-heading">
+                        <div class="section-heading">
+                            <h2>▣ &nbsp; Recent Reports</h2>
+                            <p>Latest lost and found items on campus.</p>
+                        </div>
+                        <a href="{% url 'alllost_items' %}">View All →</a>
+                    </div>
+
+                    <div class="recent-items">
+                        {% for item in recent_lost %}
+                        <article class="item-card">
+                            <div class="item-image">
+                                {% if item.image %}
+                                    <img src="{{ item.image.url }}"
+                                         alt="{{ item.item_name }}">
+                                {% else %}
+                                    <div class="no-image">Lost Item</div>
+                                {% endif %}
+                                <span class="status lost">Lost</span>
+                            </div>
+                            <div class="item-details">
+                                <h4>{{ item.item_name }}</h4>
+                                <p>{{ item.location }}</p>
+                                <small>{{ item.date_lost|date:"M d, Y" }}</small>
+                                <span class="badge pending">Pending</span>
+                            </div>
+                        </article>
+                        {% endfor %}
+
+                        {% for item in recent_found %}
+                        <article class="item-card">
+                            <div class="item-image">
+                                {% if item.image %}
+                                    <img src="{{ item.image.url }}"
+                                         alt="{{ item.item_name }}">
+                                {% else %}
+                                    <div class="no-image">Found Item</div>
+                                {% endif %}
+                                <span class="status found">Found</span>
+                            </div>
+                            <div class="item-details">
+                                <h4>{{ item.item_name }}</h4>
+                                <p>{{ item.location }}</p>
+                                <small>{{ item.date_found|date:"M d, Y" }}</small>
+                                <span class="badge available">Available</span>
+                            </div>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="right-sidebar">
+
+                <section class="quote-card">
+                    <h2>“Small things<br>make a big difference.”</h2>
+                    <p>Help someone get their belongings back.</p>
+                    <div class="heart-decoration">♡</div>
+                </section>
+
+                <section class="panel right-panel">
+                    <h3>▥ &nbsp; Quick Stats</h3>
+
+                    <div class="recovery">
+                        <div class="progress-circle">
+                            <span>{{ recovery_percent }}%</span>
+                        </div>
+                        <div>
+                            <strong>Items Recovered</strong>
+                            <p>→</p>
+                            <small>{{ total_resolved }} resolved</small>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h3>◇ &nbsp; Popular Categories</h3>
+
+                    <div class="category-row">
+                        <span>▣ &nbsp; Electronics</span>
+                        <strong>{{ electronics_count }}</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>▤ &nbsp; Books</span>
+                        <strong>{{ books_count }}</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>▣ &nbsp; Bags</span>
+                        <strong>{{ bags_count }}</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>♧ &nbsp; Clothes</span>
+                        <strong>{{ clothes_count }}</strong>
+                    </div>
+                    <div class="category-row">
+                        <span>◉ &nbsp; Others</span>
+                        <strong>{{ others_count }}</strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="report-box">
+                        <span class="leaf">❧</span>
+                        <p>
+                            Be the reason something gets back
+                            where it belongs. ❤️
+                        </p>
+                        <a href="{% url 'addlost_items' %}">
+                            Report an Item →
+                        </a>
+                    </div>
+                </section>
+            </aside>
+
+        </div>
+
+        <footer>
+            Campus Lost & Found · Helping campus belongings find their way home.
+        </footer>
+    </main>
+</div>
+
+</body>
+</html>

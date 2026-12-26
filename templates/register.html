@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+<body>
+
+<div class="signup-box">
+    <h2>Create Account</h2>
+    <p>Register to continue</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if myform.non_field_errors %}
+            <div class="error">
+                {{ myform.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in myform %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+</body>
+</html>

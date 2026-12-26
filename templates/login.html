@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Campus Lost & Found</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-header">
+        <div class="logo-icon">♡</div>
+        <h2>Welcome Back!</h2>
+        <p>Login to your Campus Lost & Found account</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        {% if myform.non_field_errors %}
+            <div class="error-message">
+                {% for error in myform.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in myform %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Login</button>
+
+        <p class="register-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register here</a>
+        </p>
+    </form>
+</div>
+
+</body>
+</html>

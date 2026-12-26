@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <form class="search-box" method="GET"
+                  action="{% url 'search_items' %}">
+                <span>⌕</span>
+                <input type="search" name="q"
+                       placeholder="Search for items...">
+                
+            </form>
+            
+                    
+
+            <div class="user-info">
+                <span class="bell">♧<sup>3</sup></span>
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div class="user-name">
+                    <strong>Hello, {{ request.user.username }}</strong>
+                    <small>Student</small>
+                </div>
+                <span>⌄</span>
+            </div>
+        </header>
+        
+    

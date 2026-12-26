@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-icon">♡</span>
+            <span>Campus <small>Lost & Found</small></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+            <a href="{% url 'register' %}" class="register-btn">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">YOUR CAMPUS COMMUNITY</span>
+
+            <h1>Lost Something?<br>
+                <span>Let's Find It Together.</span>
+            </h1>
+
+            <p>
+                Lost or found something on campus?
+                Report it and help belongings find
+                their way back to their owners.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'login' %}" class="primary-btn">
+                    Explore Items <span>→</span>
+                </a>
+
+                <a href="{% url 'register' %}" class="secondary-btn">
+                    Join Our Community
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>✓</span> Simple reporting
+                <span>✓</span> Campus community
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-circle"></div>
+            <div class="floating-card card-top">
+                <span class="mini-icon">✓</span>
+                <div>
+                    <strong>Found something?</strong>
+                    <small>Help return it to its owner</small>
+                </div>
+            </div>
+
+            <div class="bag-illustration">🎒</div>
+
+            <div class="floating-card card-bottom">
+                <span class="mini-icon">⌕</span>
+                <div>
+                    <strong>Lost something?</strong>
+                    <small>Your search starts here</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="how-it-works">
+        <div class="section-title">
+            <span>WHAT YOU CAN DO</span>
+            <h2>One place. Two ways to help.</h2>
+            <p>Make finding and returning belongings easier on campus.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon lost-icon">⌕</div>
+                <h3>Lost an Item?</h3>
+                <p>
+                    Browse lost item reports after login
+                    and look for your missing belongings.
+                </p>
+                <a href="{% url 'login' %}">Explore Lost Items →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon found-icon">✓</div>
+                <h3>Found an Item?</h3>
+                <p>
+                    Check found item reports and help
+                    reunite belongings with their owners.
+                </p>
+                <a href="{% url 'login' %}">Explore Found Items →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon report-icon">+</div>
+                <h3>Report an Item</h3>
+                <p>
+                    Sign in to report a lost or found item
+                    and support your campus community.
+                </p>
+                <a href="{% url 'login' %}">Get Started →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-mark">♡</div>
+        <div>
+            <h2>A little help goes a long way.</h2>
+            <p>
+                Together, we can make our campus a place
+                where lost belongings find their way home.
+            </p>
+        </div>
+        <a href="{% url 'register' %}">Join Us →</a>
+    </section>
+
+    <footer>
+        <p>Campus Lost & Found</p>
+        <span>Lost today, found tomorrow.</span>
+    </footer>
+
+</body>
+</html>
